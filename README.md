@@ -7,3 +7,5 @@ Portfolio and selected work for L·G Studio — static front-end prototypes, AI 
 - Reddit: https://www.reddit.com/user/Lucifer-G0724
 
 Built with hand-coded static HTML, CSS, and vanilla JavaScript. No framework, no backend, no tracking.
+
+TO BUILD YOUR IDEA AND PROJECT BETTER!!!
