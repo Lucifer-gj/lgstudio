@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Concept Samples — L·G Studio</title>
+    <style>
+      :root{
+        --bg:#f2f4f1; --surface:#ffffff; --surface2:#e9ede8; --ink:#1b2420; --muted:#5a665f;
+        --line:#d8ded8; --accent:#2e6b57; --accent-ink:#ffffff; --rust:#a9502a;
+        --code-bg:#182019; --code-ink:#dce8dc; --warn-bg:#fdf3e3; --warn-line:#e3c98f; --warn-ink:#6b5312;
+        --shadow:0 10px 30px rgba(27,36,32,.08);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#121614; --surface:#1c221f; --surface2:#232a26; --ink:#e9edea; --muted:#a3aea6;
+          --line:#333c36; --accent:#7cc3a9; --accent-ink:#10231b; --rust:#e08d5f;
+          --code-bg:#0c100d; --code-ink:#cfe0d2; --warn-bg:#2c2413; --warn-line:#6d5a26; --warn-ink:#e8cd8a;
+          --shadow:0 10px 30px rgba(0,0,0,.35);
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0; background:var(--bg); color:var(--ink);
+        font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
+        line-height:1.6; font-size:16px;
+        padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+      }
+      h1,h2,h3{font-family:Georgia,"Iowan Old Style","Songti SC","SimSun",serif; font-weight:600; line-height:1.25; margin:0}
+      p{margin:0}
+      button{font:inherit; cursor:pointer}
+      button,[role="button"],summary,input:not([type="checkbox"]){min-height:2.75rem}
+      .wrap{max-width:1060px; margin:0 auto; padding:0 20px}
+
+      /* ---------- top tab bar ---------- */
+      .tabbar{
+        position:sticky; top:0; z-index:20; background:var(--surface);
+        border-bottom:1px solid var(--line);
+      }
+      .tabbar .wrap{display:flex; align-items:center; gap:6px; overflow-x:auto; padding-top:8px; padding-bottom:8px; scrollbar-width:none}
+      .tabbar .wrap::-webkit-scrollbar{display:none}
+      .tabbar .brand{font-family:Georgia,serif; font-weight:700; white-space:nowrap; margin-right:10px; font-size:.98rem}
+      .tabbar .brand span{color:var(--accent)}
+      .tab{
+        border:1px solid transparent; background:transparent; color:var(--muted);
+        border-radius:999px; padding:8px 16px; white-space:nowrap; font-size:.95rem;
+      }
+      .tab[aria-selected="true"]{background:var(--accent); color:var(--accent-ink); font-weight:600}
+      .tab:focus-visible, button:focus-visible, a:focus-visible, input:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+
+      main{padding:34px 0 70px}
+      section.page{display:none}
+      section.page.active{display:block}
+
+      .honest{
+        background:var(--warn-bg); border:1px solid var(--warn-line); color:var(--warn-ink);
+        border-radius:12px; padding:14px 18px; font-size:.94rem;
+      }
+      .honest strong{font-weight:700}
+
+      /* ---------- overview ---------- */
+      .ov-hero{padding:18px 0 8px}
+      .ov-hero h1{font-size:clamp(1.9rem,4.6vw,3rem); max-width:22ch}
+      .ov-hero .sub{margin-top:14px; color:var(--muted); font-size:1.08rem; max-width:62ch}
+      .ov-hero .sub-cn{margin-top:8px; color:var(--muted); font-size:.95rem}
+      .cards{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:30px}
+      .card{
+        background:var(--surface); border:1px solid var(--line); border-radius:16px;
+        padding:24px 22px; display:flex; flex-direction:column; gap:12px; box-shadow:var(--shadow);
+      }
+      .card .num{font-family:Georgia,serif; font-size:1.7rem; color:var(--accent); line-height:1}
+      .card h3{font-size:1.22rem}
+      .card p{color:var(--muted); font-size:.95rem}
+      .card .proves{font-size:.9rem; color:var(--ink)}
+      .card .proves b{display:block; font-size:.78rem; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); margin-bottom:4px}
+      .card .price{margin-top:auto; font-weight:700; color:var(--rust)}
+      .card .price small{display:block; font-weight:400; color:var(--muted)}
+      .btn{
+        display:inline-flex; align-items:center; justify-content:center; gap:8px;
+        background:var(--accent); color:var(--accent-ink); border:none; border-radius:10px;
+        padding:10px 18px; font-weight:600; text-decoration:none;
+      }
+      .btn.ghost{background:transparent; color:var(--accent); border:1.5px solid var(--accent)}
+      .btn.small{padding:8px 14px; font-size:.92rem}
+      .trust{
+        margin-top:26px; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:22px 24px;
+        display:grid; grid-template-columns:repeat(3,1fr); gap:20px;
+      }
+      .trust h4{margin:0 0 6px; font-size:1rem}
+      .trust p{color:var(--muted); font-size:.92rem}
+      .foot-note{margin-top:26px; color:var(--muted); font-size:.88rem}
+
+      /* ---------- shared sample chrome ---------- */
+      .sample-head{margin-bottom:22px}
+      .sample-head h2{font-size:clamp(1.6rem,3.6vw,2.3rem); margin-top:10px}
+      .sample-head .lede{color:var(--muted); margin-top:10px; max-width:68ch}
+      .demo-tag{
+        display:inline-block; font-size:.82rem; font-weight:600; border:1.5px dashed var(--rust); color:var(--rust);
+        border-radius:999px; padding:5px 12px; background:transparent;
+      }
+      .panel{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:24px; box-shadow:var(--shadow)}
+      .panel + .panel{margin-top:20px}
+      .panel h3{font-size:1.3rem; margin-bottom:8px}
+      .panel .panel-sub{color:var(--muted); font-size:.94rem; margin-bottom:16px}
+      .cn-note{
+        margin-top:22px; background:var(--surface2); border-radius:16px; padding:24px;
+      }
+      .cn-note h3{font-size:1.15rem; margin-bottom:12px}
+      .cn-note dl{display:grid; grid-template-columns:repeat(2,1fr); gap:14px 26px; margin:0}
+      .cn-note dt{font-weight:700; font-size:.9rem; color:var(--accent)}
+      .cn-note dd{margin:2px 0 0; font-size:.94rem}
+      .pkg{
+        margin-top:16px; border:1.5px solid var(--accent); border-radius:12px; padding:16px 20px;
+        display:flex; flex-wrap:wrap; gap:8px 18px; align-items:baseline; background:var(--surface);
+      }
+      .pkg .pkg-name{font-weight:700}
+      .pkg .pkg-price{font-family:Georgia,serif; font-size:1.35rem; color:var(--rust); font-weight:700}
+      .pkg .pkg-note{color:var(--muted); font-size:.9rem; width:100%}
+
+      /* ---------- sample 1 : mock shop ---------- */
+      .shop{border:1px solid var(--line); border-radius:18px; overflow:hidden; background:var(--surface); box-shadow:var(--shadow)}
+      .shop-bar{display:flex; align-items:center; gap:8px; padding:10px 16px; border-bottom:1px solid var(--line); background:var(--surface2)}
+      .dot{width:11px;height:11px;border-radius:50%}
+      .shop-bar .url{margin-left:8px; font-size:.82rem; color:var(--muted); background:var(--surface); border:1px solid var(--line); border-radius:6px; padding:3px 10px}
+      .shop-nav{display:flex; justify-content:space-between; align-items:center; padding:16px 26px; border-bottom:1px solid var(--line)}
+      .shop-nav .logo{font-family:Georgia,serif; font-size:1.25rem; font-weight:700}
+      .shop-nav .logo small{color:var(--muted); font-family:inherit; font-weight:400; margin-left:6px}
+      .shop-nav nav{display:flex; gap:20px; font-size:.9rem; color:var(--muted)}
+      .shop-hero{display:grid; grid-template-columns:1.05fr .95fr; gap:0}
+      .shop-hero .copy{padding:38px 34px}
+      .shop-hero h3{font-size:clamp(1.7rem,3.4vw,2.4rem); margin-bottom:14px}
+      .shop-hero .copy p{color:var(--muted); margin-bottom:22px}
+      .cta-row{display:flex; flex-wrap:wrap; gap:12px}
+      .visual{
+        --g1:#a9c6b4; --g2:#5d8471;
+        background:linear-gradient(150deg,var(--g1),var(--g2));
+        display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+        padding:30px 20px; min-height:300px; transition:background .5s ease; text-align:center;
+      }
+      .visual svg{width:170px; height:auto; filter:drop-shadow(0 14px 18px rgba(0,0,0,.22))}
+      .visual .glaze-name{color:#fff; font-family:Georgia,serif; font-size:1.3rem; text-shadow:0 1px 6px rgba(0,0,0,.35)}
+      .visual .glaze-desc{color:rgba(255,255,255,.92); font-size:.9rem; max-width:34ch; text-shadow:0 1px 4px rgba(0,0,0,.3)}
+      .glaze-switch{padding:22px 26px; border-top:1px solid var(--line)}
+      .glaze-switch .lbl{font-weight:700; font-size:.92rem; margin-bottom:10px}
+      .glaze-btns{display:flex; flex-wrap:wrap; gap:10px}
+      .glaze-btn{
+        display:inline-flex; align-items:center; gap:9px; border:1.5px solid var(--line); background:var(--surface);
+        border-radius:999px; padding:8px 16px 8px 10px; color:var(--ink); font-weight:600; font-size:.92rem;
+      }
+      .glaze-btn .sw{width:22px;height:22px;border-radius:50%; border:1px solid rgba(0,0,0,.15)}
+      .glaze-btn[aria-pressed="true"]{border-color:var(--accent); box-shadow:0 0 0 2px var(--accent) inset}
+      .products{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; padding:6px 26px 26px}
+      .products h4{grid-column:1/-1; font-family:Georgia,serif; font-size:1.25rem; margin:14px 0 0}
+      .prod{border:1px solid var(--line); border-radius:14px; overflow:hidden}
+      .prod .thumb{height:120px; display:flex; align-items:center; justify-content:center}
+      .prod .thumb svg{width:86px; height:auto}
+      .prod .info{padding:14px 16px}
+      .prod .info b{display:block; margin-bottom:2px}
+      .prod .info span{color:var(--muted); font-size:.87rem; display:block}
+      .prod .info .pr{margin-top:8px; font-weight:700; color:var(--rust)}
+      .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; padding:0 26px 26px}
+      .steps h4{grid-column:1/-1; font-family:Georgia,serif; font-size:1.25rem; margin:6px 0 0}
+      .step{border-top:3px solid var(--accent); padding-top:12px}
+      .step b{display:block; margin-bottom:4px}
+      .step p{color:var(--muted); font-size:.92rem}
+      .faq{padding:0 26px 8px}
+      .faq h4{font-family:Georgia,serif; font-size:1.25rem; margin:6px 0 10px}
+      details{border-top:1px solid var(--line); padding:6px 0}
+      summary{cursor:pointer; font-weight:600; display:flex; align-items:center}
+      details p{color:var(--muted); font-size:.94rem; padding:4px 0 12px}
+      .waitlist{margin:18px 26px 28px; background:var(--surface2); border-radius:14px; padding:22px}
+      .waitlist h4{font-family:Georgia,serif; font-size:1.2rem; margin:0 0 6px}
+      .waitlist p{color:var(--muted); font-size:.93rem; margin-bottom:14px}
+      .waitlist form{display:flex; gap:10px; flex-wrap:wrap}
+      .waitlist input[type="email"]{
+        flex:1 1 240px; padding:10px 14px; border-radius:10px; border:1px solid var(--line);
+        background:var(--surface); color:var(--ink); font:inherit;
+      }
+      .form-msg{display:none; margin-top:14px; background:var(--surface); border:1px solid var(--accent); border-radius:10px; padding:12px 16px; font-size:.93rem}
+      .form-msg.show{display:block}
+      table{width:100%; border-collapse:collapse; font-size:.93rem}
+      th,td{text-align:left; padding:11px 12px; border-bottom:1px solid var(--line); vertical-align:top}
+      th{font-size:.8rem; letter-spacing:.04em; text-transform:uppercase; color:var(--muted)}
+      td.loc{font-weight:600}
+      .table-scroll{overflow-x:auto}
+
+      /* ---------- sample 2 ---------- */
+      .mono{
+        background:var(--code-bg); color:var(--code-ink); border-radius:14px; padding:20px 22px;
+        font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.86rem; line-height:1.65;
+        white-space:pre-wrap; word-break:break-word; overflow-x:auto;
+      }
+      .mono .dim{opacity:.55}
+      .pipeline{display:grid; grid-template-columns:repeat(5,1fr); gap:12px}
+      .pipe{border:1px solid var(--line); border-radius:14px; padding:16px 14px; background:var(--surface)}
+      .pipe .pn{font-family:Georgia,serif; color:var(--accent); font-size:1.3rem}
+      .pipe b{display:block; margin:4px 0}
+      .pipe p{color:var(--muted); font-size:.86rem}
+      .pipe .io{margin-top:8px; font-size:.8rem; color:var(--ink); border-top:1px dashed var(--line); padding-top:8px}
+      .vs{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+      .vs .col{border:1px solid var(--line); border-radius:14px; padding:18px}
+      .vs .col.bad{border-color:var(--rust)}
+      .vs .col h4{margin:0 0 10px; font-size:1rem}
+      .vs .col .tagline{font-size:.82rem; font-weight:700; letter-spacing:.03em; text-transform:uppercase}
+      .vs .col.bad .tagline{color:var(--rust)} .vs .col.good .tagline{color:var(--accent)}
+      .vs blockquote{margin:10px 0 0; font-size:.95rem}
+      .vs ul{margin:10px 0 0; padding-left:18px; font-size:.93rem}
+      .progress-wrap{margin:6px 0 16px}
+      .progress-track{height:12px; border-radius:999px; background:var(--surface2); overflow:hidden; border:1px solid var(--line)}
+      .progress-fill{height:100%; width:0%; background:var(--accent); transition:width .3s ease}
+      .progress-label{font-size:.9rem; color:var(--muted); margin-top:6px}
+      .qc-list{list-style:none; margin:0; padding:0; display:grid; gap:8px}
+      .qc-list label{
+        display:flex; gap:12px; align-items:flex-start; border:1px solid var(--line); border-radius:12px;
+        padding:13px 16px; cursor:pointer; min-height:3rem;
+      }
+      .qc-list input[type="checkbox"]{width:20px; height:20px; margin-top:2px; accent-color:var(--accent); flex:none}
+      .qc-list label.done{background:var(--surface2)}
+      .qc-list .hint{display:block; color:var(--muted); font-size:.86rem}
+
+      /* ---------- sample 3 ---------- */
+      .rules{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+      .rule{border:1px solid var(--line); border-radius:14px; padding:16px 18px}
+      .rule b{display:block; margin-bottom:4px}
+      .rule p{color:var(--muted); font-size:.93rem}
+      .rule .banned{font-family:ui-monospace,Menlo,monospace; font-size:.86rem; color:var(--rust)}
+      .toggle-row{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px}
+      .toggle-btn{border:1.5px solid var(--line); background:var(--surface); color:var(--ink); border-radius:999px; padding:8px 18px; font-weight:600}
+      .toggle-btn[aria-pressed="true"]{background:var(--accent); color:var(--accent-ink); border-color:var(--accent)}
+      .draft{
+        border:1px solid var(--line); border-radius:14px; padding:22px 24px; font-family:Georgia,"Songti SC",serif;
+        font-size:1.05rem; line-height:1.85; background:var(--surface);
+      }
+      .draft p + p{margin-top:14px}
+      .draft mark{background:transparent; color:var(--rust); font-weight:700; text-decoration:underline dotted}
+      .draft .key{background:var(--warn-bg); border-radius:6px; padding:0 4px}
+      .annot{list-style:none; margin:16px 0 0; padding:0; display:grid; gap:8px}
+      .annot li{font-size:.93rem; color:var(--muted); padding-left:22px; position:relative}
+      .annot li::before{content:"—"; position:absolute; left:0; color:var(--accent); font-weight:700}
+      .annot li b{color:var(--ink)}
+      .methods{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+      .method{border:1px solid var(--line); border-radius:14px; padding:16px 18px}
+      .method .mn{font-family:Georgia,serif; color:var(--accent); font-size:1.25rem}
+      .method b{display:block; margin:2px 0 4px}
+      .method p{color:var(--muted); font-size:.92rem}
+
+      @media (max-width:860px){
+        .tabbar .wrap{flex-wrap:wrap; overflow-x:visible}
+        .tabbar .brand{width:100%; margin-right:0}
+        .cards{grid-template-columns:1fr}
+        .trust{grid-template-columns:1fr}
+        .shop-hero{grid-template-columns:1fr}
+        .products{grid-template-columns:1fr}
+        .steps{grid-template-columns:1fr}
+        .pipeline{grid-template-columns:1fr}
+        .vs{grid-template-columns:1fr}
+        .rules{grid-template-columns:1fr}
+        .methods{grid-template-columns:1fr}
+        .cn-note dl{grid-template-columns:1fr}
+        .shop-nav nav{display:none}
+        th,td{padding:9px 8px}
+      }
+    </style>
+  </head>
+  <body>
+    <div class="tabbar">
+      <div class="wrap" role="tablist" aria-label="Samples">
+        <a class="brand" href="index.html" style="text-decoration:none;color:inherit">← L·G <span>Studio</span> — Samples</a>
+        <button class="tab" role="tab" aria-selected="true" data-page="overview">Overview</button>
+        <button class="tab" role="tab" aria-selected="false" data-page="s1">01 · Landing Page</button>
+        <button class="tab" role="tab" aria-selected="false" data-page="s2">02 · AI Workflow</button>
+        <button class="tab" role="tab" aria-selected="false" data-page="s3">03 · Editing QC</button>
+      </div>
+    </div>
+
+    <main class="wrap">
+
+      <!-- ============ OVERVIEW ============ -->
+      <section class="page active" id="page-overview">
+        <div class="ov-hero">
+          <h1>English landing pages &amp; localisation for Chinese indie creators and small brands.</h1>
+          <p class="sub">I build the page and adapt the words, so your work reads as native to the people you want to reach. AI workflow design and AI-draft editing quality control are available as add-on services.</p>
+          <p class="sub-cn">帮中文独立创作者和小品牌做面向海外用户的英文落地页与文案本地化；AI 工作流设计与 AI 草稿编辑质控为附加服务。</p>
+        </div>
+
+        <div class="honest" style="margin-top:22px">
+          <strong>Honest note:</strong> The three samples below are self-initiated concept demos, created for this portfolio. Every brand, client, text and figure in them is fictional — they demonstrate method and craft, not past client work. No testimonials are shown, because none are claimed.
+          <br />本页三个样例均为自制概念演示，品牌与素材均为虚构，不代表真实客户项目；页面不展示任何客户评价。
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <span class="num">01</span>
+            <h3>Landing Page + Copy Localisation</h3>
+            <p>A complete English storefront page for Qinglan Studio, a fictional Chinese ceramics studio selling handmade teaware to overseas buyers — with an interactive glaze preview and a line-by-line localisation table.</p>
+            <p class="proves"><b>What it proves</b>Page structure that sells, plus Chinese-to-English copy adapted for readers — not translated word for word.</p>
+            <p class="price">From $199 <small>introductory rate · landing page + copy localisation package</small></p>
+            <button class="btn" data-goto="s1">View sample 01</button>
+          </article>
+          <article class="card">
+            <span class="num">02</span>
+            <h3>AI Workflow Blueprint</h3>
+            <p>A fictional podcast creator turns one messy interview transcript into a week of publishable content. The sample shows the full pipeline, the prompt architecture, and the human checks that keep AI output honest.</p>
+            <p class="proves"><b>What it proves</b>A repeatable system with quality gates — not a pile of one-off prompts.</p>
+            <p class="price">From $99 <small>AI workflow blueprint · documented pipeline + prompt set</small></p>
+            <button class="btn" data-goto="s2">View sample 02</button>
+          </article>
+          <article class="card">
+            <span class="num">03</span>
+            <h3>AI-Draft Editing &amp; Quality Control</h3>
+            <p>A fictional English scene, edited under voice rules set before touching the text: two characters who sounded identical get separate voices, template sentences are removed, and the key decision is brought back into the open.</p>
+            <p class="proves"><b>What it proves</b>Editing as verification — rules first, then edits, then checks anyone can re-run.</p>
+            <p class="price">From $49 <small>per sample chapter / section · editing &amp; QC</small></p>
+            <button class="btn" data-goto="s3">View sample 03</button>
+          </article>
+        </div>
+
+        <div class="trust">
+          <div>
+            <h4>AI-assisted, human-checked</h4>
+            <p>Every deliverable passes a human review against rules agreed with you before work starts. You always know which parts AI drafted and which parts I verified.</p>
+          </div>
+          <div>
+            <h4>Your material stays yours</h4>
+            <p>Client files are treated as confidential by default and are never reused as portfolio samples without written permission.</p>
+          </div>
+          <div>
+            <h4>Clear terms up front</h4>
+            <p>Scope, revision rounds and delivery format are confirmed in writing before the first draft — no surprise charges, no invented reviews, ever.</p>
+          </div>
+        </div>
+
+        <p class="foot-note">Concept demo created for this portfolio / 自制概念样例，品牌与素材均为虚构。Prices are introductory starting points; final quotes depend on scope.</p>
+      </section>
+
+      <!-- ============ SAMPLE 1 ============ -->
+      <section class="page" id="page-s1">
+        <div class="sample-head">
+          <span class="demo-tag">Concept demo created for this portfolio / 自制概念样例，品牌与素材均为虚构</span>
+          <h2>Sample 01 — Qinglan Studio: an English landing page with localised copy</h2>
+          <p class="lede">Qinglan Studio 青岚 is a fictional small ceramics studio in China. The brief: a one-page English storefront that sells handmade teaware to overseas buyers — warm, specific, and free of the literal translations that make imported shops read as machine-made. Try the glaze switcher: it changes the hero visual and its description, the way a buyer would compare finishes.</p>
+        </div>
+
+        <div class="shop" aria-label="Qinglan Studio demo storefront">
+          <div class="shop-bar"><span class="dot" style="background:#d96a5a"></span><span class="dot" style="background:#e3b34e"></span><span class="dot" style="background:#7ba889"></span><span class="url">qinglan-studio.example — demo preview</span></div>
+          <div class="shop-nav">
+            <div class="logo">Qinglan Studio<small>青岚 · handmade teaware</small></div>
+            <nav><span>Collection</span><span>Craft</span><span>FAQ</span><span>Waitlist</span></nav>
+          </div>
+
+          <div class="shop-hero">
+            <div class="copy">
+              <h3>Quiet, made by hand for your table.</h3>
+              <p>Small-batch teaware thrown, glazed and wood-fired in our studio. No two pieces leave the kiln alike — that is the point. We ship worldwide, packed like it matters, because it does.</p>
+              <div class="cta-row">
+                <a class="btn" href="#waitlist-s1" onclick="document.getElementById('waitlist-s1').scrollIntoView({behavior:'smooth'});return false;">Join the waitlist</a>
+                <a class="btn ghost" href="#products-s1" onclick="document.getElementById('products-s1').scrollIntoView({behavior:'smooth'});return false;">Browse the collection</a>
+              </div>
+            </div>
+            <div class="visual" id="glazeVisual">
+              <svg viewBox="0 0 200 150" aria-hidden="true">
+                <ellipse cx="100" cy="128" rx="62" ry="8" fill="rgba(0,0,0,.18)"/>
+                <path d="M55 62 h90 c0 34 -18 56 -45 56 s-45 -22 -45 -56 z" fill="rgba(255,255,255,.92)"/>
+                <path d="M145 70 c16 -4 24 6 20 16 c-3 9 -13 12 -22 8" fill="none" stroke="rgba(255,255,255,.92)" stroke-width="7" stroke-linecap="round"/>
+                <path d="M55 74 c-13 -8 -22 -2 -20 7 c1 8 11 11 20 7" fill="rgba(255,255,255,.92)"/>
+                <rect x="86" y="48" width="28" height="9" rx="4" fill="rgba(255,255,255,.92)"/>
+                <path d="M55 62 h90 c0 6 -1 11 -3 16 h-84 c-2 -5 -3 -10 -3 -16z" fill="rgba(0,0,0,.10)"/>
+              </svg>
+              <div class="glaze-name" id="glazeName">Mist Green</div>
+              <p class="glaze-desc" id="glazeDesc">A soft celadon that pools darker where the glaze runs thick. Calm at breakfast, better with green tea.</p>
+            </div>
+          </div>
+
+          <div class="glaze-switch">
+            <p class="lbl">Preview the glaze — 釉色预览</p>
+            <div class="glaze-btns">
+              <button class="glaze-btn" data-glaze="mist" aria-pressed="true"><span class="sw" style="background:linear-gradient(140deg,#a9c6b4,#5d8471)"></span>Mist Green</button>
+              <button class="glaze-btn" data-glaze="ash" aria-pressed="false"><span class="sw" style="background:linear-gradient(140deg,#cfcfc8,#767a74)"></span>Kiln Ash</button>
+              <button class="glaze-btn" data-glaze="iron" aria-pressed="false"><span class="sw" style="background:linear-gradient(140deg,#c08d5e,#5f3a22)"></span>Iron Brown</button>
+            </div>
+          </div>
+
+          <div class="products" id="products-s1">
+            <h4>The collection</h4>
+            <div class="prod">
+              <div class="thumb" style="background:linear-gradient(150deg,#a9c6b4,#5d8471)">
+                <svg viewBox="0 0 200 150" aria-hidden="true"><path d="M55 62 h90 c0 34 -18 56 -45 56 s-45 -22 -45 -56 z" fill="rgba(255,255,255,.92)"/><path d="M145 70 c16 -4 24 6 20 16 c-3 9 -13 12 -22 8" fill="none" stroke="rgba(255,255,255,.92)" stroke-width="7" stroke-linecap="round"/><rect x="86" y="48" width="28" height="9" rx="4" fill="rgba(255,255,255,.92)"/></svg>
+              </div>
+              <div class="info"><b>Ridge Teapot · 450 ml</b><span>Brews two cups. The second stays warm while you finish the first.</span><span class="pr">$86</span></div>
+            </div>
+            <div class="prod">
+              <div class="thumb" style="background:linear-gradient(150deg,#cfcfc8,#767a74)">
+                <svg viewBox="0 0 200 150" aria-hidden="true"><path d="M60 55 h80 c0 36 -16 58 -40 58 s-40 -22 -40 -58 z" fill="rgba(255,255,255,.92)"/><path d="M132 62 c12 -3 19 5 16 13 c-2 7 -10 10 -18 7" fill="none" stroke="rgba(255,255,255,.92)" stroke-width="6" stroke-linecap="round"/></svg>
+              </div>
+              <div class="info"><b>Everyday Cup, set of 2</b><span>Sized for both hands. Ash-glazed, so no two sets match exactly.</span><span class="pr">$42</span></div>
+            </div>
+            <div class="prod">
+              <div class="thumb" style="background:linear-gradient(150deg,#c08d5e,#5f3a22)">
+                <svg viewBox="0 0 200 150" aria-hidden="true"><path d="M38 68 h124 c-4 30 -26 48 -62 48 s-58 -18 -62 -48 z" fill="rgba(255,255,255,.92)"/><ellipse cx="100" cy="68" rx="62" ry="7" fill="rgba(0,0,0,.12)"/></svg>
+              </div>
+              <div class="info"><b>Serving Bowl · 22 cm</b><span>Iron-brown outside, bare clay foot. Heavy enough to stay put.</span><span class="pr">$58</span></div>
+            </div>
+          </div>
+
+          <div class="steps">
+            <h4>How each piece is made</h4>
+            <div class="step"><b>1 · Thrown by hand</b><p>Clay is wedged, centred and thrown on the wheel in small batches. Pieces rest a day before trimming — rushed clay cracks.</p></div>
+            <div class="step"><b>2 · Glazed &amp; wood-fired</b><p>Three days in a wood kiln. Flame and ash mark the surface, which is why a glaze name describes a family, not a paint colour.</p></div>
+            <div class="step"><b>3 · Checked, then packed</b><p>Every piece is inspected, rung for cracks, and packed in moulded pulp with a care card. If it would not go on our table, it does not ship.</p></div>
+          </div>
+
+          <div class="faq">
+            <h4>Questions buyers ask</h4>
+            <details>
+              <summary>How do I care for handmade teaware?</summary>
+              <p>Hand-wash in warm water; skip the dishwasher and sudden temperature shocks. Tea will slowly season the inside of an unglazed pot — that is normal, and most drinkers consider it an improvement.</p>
+            </details>
+            <details>
+              <summary>Do you ship internationally?</summary>
+              <p>Yes — worldwide, tracked, in 10–18 days depending on destination. Orders over $120 ship free. Duties, where they apply, are calculated at checkout so there are no surprises at the door.</p>
+            </details>
+            <details>
+              <summary>What if my order arrives broken?</summary>
+              <p>Send us a photo within 14 days of delivery. We replace the piece or refund you — your choice — and you never need to ship the broken one back.</p>
+            </details>
+          </div>
+
+          <div class="waitlist" id="waitlist-s1">
+            <h4>Join the waitlist</h4>
+            <p>The next kiln opens in small batches and sells out quietly. Leave an email and we will write once — when the firing is scheduled, not before.</p>
+            <form id="waitlistForm" novalidate>
+              <input type="email" id="waitlistEmail" placeholder="you@example.com" aria-label="Email address" />
+              <button class="btn" type="submit">Notify me</button>
+            </form>
+            <div class="form-msg" id="waitlistMsg" role="status"></div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:22px">
+          <h3>Localisation, line by line</h3>
+          <p class="panel-sub">The same product copy three ways. Literal translation keeps the words and loses the buyer; localisation keeps the meaning and changes whatever it takes.</p>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th style="min-width:130px">中文源文案</th><th style="min-width:170px">Literal translation</th><th style="min-width:220px">Localised version</th><th style="min-width:200px">Why</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>青岚手作，匠心独运</td>
+                  <td>“Handmade by Qinglan, with unique ingenuity.”</td>
+                  <td class="loc">“Every piece is thrown, glazed and fired by hand in our small studio.”</td>
+                  <td>匠心独运 is an untranslatable compliment cliché. Overseas buyers trust concrete process verbs, not praise — so the claim is shown, not stated.</td>
+                </tr>
+                <tr>
+                  <td>一壶一世界</td>
+                  <td>“One teapot, one world.”</td>
+                  <td class="loc">“A teapot sized for slow mornings — brews two cups, and keeps the second one warm.”</td>
+                  <td>The poetic line survives as mood in the hero headline. On a product card, buyers need capacity and use — poetry there reads as missing information.</td>
+                </tr>
+                <tr>
+                  <td>破损包赔，放心购买</td>
+                  <td>“Broken bags compensate, buy with confidence.”</td>
+                  <td class="loc">“If anything arrives chipped or cracked, send us a photo within 14 days — we replace it or refund you.”</td>
+                  <td>The literal version is machine-translation nonsense. The localised version gives an action, a deadline and two outcomes — the three things a worried buyer actually checks.</td>
+                </tr>
+                <tr>
+                  <td>传承千年制瓷工艺</td>
+                  <td>“Inheriting a thousand-year porcelain craft.”</td>
+                  <td class="loc">“We still fire in a wood kiln — three days, one firing, no two pieces alike.”</td>
+                  <td>“A thousand years” is unverifiable heritage-speak. The specific firing detail proves the same tradition and explains why pieces differ — turning a slogan into a selling point.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="cn-note">
+          <h3>中文案例说明</h3>
+          <dl>
+            <div><dt>目标</dt><dd>为虚构陶瓷工作室做一页能直接卖货的英文落地页，证明「页面结构 + 文案本地化」可以打包成一项服务，而不是只交一页翻译稿。</dd></div>
+            <div><dt>关键选择</dt><dd>首屏标题不用直译的诗句口号，改用场景化表达；产品卡写容量、用途和手感；釉色切换做成可交互预览，让买家像在店里比色一样停留和比较。</dd></div>
+            <div><dt>难点</dt><dd>中文文案里的成语与传承话术直译后要么像机器翻译、要么不可验证。处理原则：口号降级为氛围，卖点全部换成可核查的具体信息（动作、时限、尺寸、结果）。</dd></div>
+            <div><dt>交付构成</dt><dd>一页落地页（首屏/产品/工艺/FAQ/候补名单）+ 全部英文文案 + 一张逐行本地化对照说明，客户能看懂每一处为什么改。</dd></div>
+          </dl>
+          <div class="pkg">
+            <span class="pkg-name">English landing page + copy localisation</span>
+            <span class="pkg-price">from $199</span>
+            <span class="pkg-note">Introductory rate · 套餐包含页面搭建与全站文案本地化，起价 $199，最终报价按页面长度与文案量确认。</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SAMPLE 2 ============ -->
+      <section class="page" id="page-s2">
+        <div class="sample-head">
+          <span class="demo-tag">Concept demo created for this portfolio / 自制概念样例，品牌与素材均为虚构</span>
+          <h2>Sample 02 — From one interview transcript to a week of content</h2>
+          <p class="lede">A fictional independent podcaster records a 90-minute interview every Sunday and then loses two evenings turning it into posts. This blueprint replaces that scramble with a five-step pipeline: AI does the heavy lifting inside fixed rules, and a human checks the output at defined gates before anything ships.</p>
+        </div>
+
+        <div class="panel">
+          <h3>Step 0 — The input, as it really arrives</h3>
+          <p class="panel-sub">Raw auto-transcription: no speaker labels, tangents, half-sentences, and the one quotable line buried at minute 61.</p>
+          <div class="mono">[00:00:12] so uh welcome back to the show um today we have—
+[00:00:19] <span class="dim">[crosstalk, inaudible]</span>
+[00:00:24] —sorry, the dog. okay. so you were saying about the, the pricing thing?
+[00:14:47] yeah we tried ads in march, march-ish, and it was like, the CAC just, yeah
+[00:15:02] <span class="dim">[long pause]</span> actually can we not use that part, the numbers are not final
+[00:41:33] the thing nobody tells you is the second product is the real company, the first one is just tuition
+[01:01:08] we stopped reporting downloads entirely, like, the team checks retention now, only retention
+[01:01:20] <span class="dim">[inaudible]</span> —right, and that changed how we plan episodes, completely</div>
+        </div>
+
+        <div class="panel">
+          <h3>The five-step pipeline</h3>
+          <p class="panel-sub">Each step has one job, a fixed input and a fixed output. Nothing moves forward until its gate check passes.</p>
+          <div class="pipeline">
+            <div class="pipe"><span class="pn">1</span><b>Clean 清洗</b><p>Label speakers, strip filler, mark [inaudible] gaps, flag anything the guest asked to keep off the record.</p><p class="io">In: raw transcript → Out: readable, labelled text</p></div>
+            <div class="pipe"><span class="pn">2</span><b>Extract 提炼</b><p>Pull claims, stories, numbers and quotable lines — each with its timestamp, so every quote can be traced back.</p><p class="io">In: clean text → Out: sourced highlight list</p></div>
+            <div class="pipe"><span class="pn">3</span><b>Angle 选题</b><p>Score highlights for audience fit and novelty. The host picks the week's three angles — AI proposes, human decides.</p><p class="io">In: highlights → Out: 3 approved angles</p></div>
+            <div class="pipe"><span class="pn">4</span><b>Generate 生成</b><p>Draft each asset from the approved angles only, using the structured prompt below. No angle, no draft.</p><p class="io">In: angles + highlights → Out: drafts</p></div>
+            <div class="pipe"><span class="pn">5</span><b>Quality check 质检</b><p>Run the human checklist at the bottom of this sample. Anything unverifiable goes back to Step 2, not to the audience.</p><p class="io">In: drafts → Out: publish-ready week</p></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Prompt architecture — the Step 4 generator</h3>
+          <p class="panel-sub">One prompt, five labelled parts. The structure is the product: it is what makes the output consistent from week to week.</p>
+          <div class="mono">ROLE
+You are the production assistant for "Field Notes", a podcast for
+independent creators. You write in the host's voice: plain, specific,
+no hype words ("game-changer", "unlock", "supercharge" are banned).
+
+INPUT
+- Approved angle: {{angle}}
+- Source highlights, each with a timestamp: {{highlights}}
+- Host voice samples (3 past posts): {{voice_samples}}
+
+CONSTRAINTS
+- Use ONLY facts present in the highlights. Invent nothing.
+- Every direct quote must keep its timestamp in [brackets].
+- Nothing the guest marked off-record may appear, even paraphrased.
+- Length: 120–160 words. Reading level: conversational.
+
+OUTPUT FORMAT
+1. Hook line (max 12 words)
+2. Body (2 short paragraphs)
+3. One quote, with timestamp
+4. CTA: one line, pointing to the full episode
+
+SELF-CHECK (run before answering, fix silently)
+□ Does every claim trace to a highlight?  □ Any banned word?
+□ Is the quote word-for-word?            □ Word count in range?</div>
+        </div>
+
+        <div class="panel">
+          <h3>Before / after: the prompt itself</h3>
+          <p class="panel-sub">The most common failure is not the model — it is the instruction. Same transcript, same model, two instructions:</p>
+          <div class="vs">
+            <div class="col bad">
+              <span class="tagline">Before — vague</span>
+              <blockquote>“Turn this interview transcript into some engaging social media posts.”</blockquote>
+              <ul>
+                <li>Model guesses the angle, the length and the voice</li>
+                <li>Quotes get “tidied up” — and quietly altered</li>
+                <li>Off-record remarks can leak in, unmarked</li>
+                <li>Output is different every week; nothing to check against</li>
+              </ul>
+            </div>
+            <div class="col good">
+              <span class="tagline">After — structured</span>
+              <blockquote>“Using ONLY the approved highlights below, draft one post per the format in the blueprint: hook ≤ 12 words, two short paragraphs, one verbatim quote with timestamp, one CTA. Banned words: game-changer, unlock, supercharge. Then self-check each claim against its highlight.”</blockquote>
+              <ul>
+                <li>Angle, format and voice are fixed before generation</li>
+                <li>Quotes stay verbatim and traceable to a timestamp</li>
+                <li>Off-record material is excluded by rule, not by luck</li>
+                <li>Every draft can be audited line by line in Step 5</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>The week it produces</h3>
+          <p class="panel-sub">One recording session, five publishing slots. Every asset traces back to a timestamped highlight.</p>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Day</th><th>Asset</th><th>Source segment</th><th>Format</th></tr></thead>
+              <tbody>
+                <tr><td><b>Mon</b></td><td>Episode release post</td><td>Full episode</td><td>Hook + 3 takeaways + listen link</td></tr>
+                <tr><td><b>Tue</b></td><td>Quote card</td><td>[41:33] “the first product is just tuition”</td><td>Verbatim quote, designed card</td></tr>
+                <tr><td><b>Wed</b></td><td>Short-form script</td><td>[01:01] retention-over-downloads segment</td><td>45-second spoken script</td></tr>
+                <tr><td><b>Thu</b></td><td>Newsletter section</td><td>Angles 1 + 2 combined</td><td>250 words + episode link</td></tr>
+                <tr><td><b>Fri</b></td><td>Discussion prompt</td><td>Angle 3, posed as a question</td><td>One question + host's own answer</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Human quality checklist — try it</h3>
+          <p class="panel-sub">Step 5 is a person, not a model. Tick the checks off to see the gate the workflow uses: nothing publishes below 100%.</p>
+          <div class="progress-wrap">
+            <div class="progress-track"><div class="progress-fill" id="qcFill"></div></div>
+            <p class="progress-label" id="qcLabel">0 of 6 checks passed — draft stays unpublished</p>
+          </div>
+          <ul class="qc-list" id="qcList">
+            <li><label><input type="checkbox" class="qc-check" /><span>Quotes verified word-for-word against the transcript<span class="hint">Spot-check each quote at its timestamp — “close enough” quotes are how trust dies.</span></span></label></li>
+            <li><label><input type="checkbox" class="qc-check" /><span>Names, dates and numbers confirmed<span class="hint">Every figure must exist in the source highlights; if it is not there, it comes out.</span></span></label></li>
+            <li><label><input type="checkbox" class="qc-check" /><span>No invented statistics or claims<span class="hint">AI fills gaps fluently. The checker's job is to find the gaps it filled.</span></span></label></li>
+            <li><label><input type="checkbox" class="qc-check" /><span>Off-record material excluded<span class="hint">Search drafts for the flagged topics from Step 1, including paraphrases.</span></span></label></li>
+            <li><label><input type="checkbox" class="qc-check" /><span>Voice matches the host's past posts<span class="hint">Read one paragraph aloud next to a real past post. Banned hype words: zero.</span></span></label></li>
+            <li><label><input type="checkbox" class="qc-check" /><span>Links and sources attached<span class="hint">Episode link works, timestamps are correct, credit line names the guest as agreed.</span></span></label></li>
+          </ul>
+        </div>
+
+        <div class="cn-note">
+          <h3>中文案例说明</h3>
+          <dl>
+            <div><dt>目标</dt><dd>把「创作者把一期访谈逐字稿变成一周内容」这件每周重复发生的事，做成一套可复用、可验收的工作流，而不是一组碰运气的提示词。</dd></div>
+            <div><dt>关键选择</dt><dd>流水线拆成清洗→提炼→选题→生成→质检五步，每步固定输入输出；选题由人拍板、质检由人执行，AI 只在规则内做重活。所有引用强制带时间戳，保证可溯源。</dd></div>
+            <div><dt>难点</dt><dd>原始逐字稿杂乱且含「不要用」的段落。靠约束解决：提示词里写死禁用与排除规则，自检清单放在生成前，质检清单放在发布前，两道闸都不过就回炉。</dd></div>
+            <div><dt>交付构成</dt><dd>一份蓝图文档：流程图、每步的提示词模板、改前/改后对照、周产出计划表与人工质检清单，客户换一期新内容即可照着跑。</dd></div>
+          </dl>
+          <div class="pkg">
+            <span class="pkg-name">AI workflow blueprint</span>
+            <span class="pkg-price">from $99</span>
+            <span class="pkg-note">AI 工作流蓝图起价 $99 · 含流程设计、提示词架构与质检清单，按场景复杂度确认最终报价。</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SAMPLE 3 ============ -->
+      <section class="page" id="page-s3">
+        <div class="sample-head">
+          <span class="demo-tag">Concept demo created for this portfolio / 自制概念样例，品牌与素材均为虚构</span>
+          <h2>Sample 03 — Editing an AI draft under voice rules</h2>
+          <p class="lede">The scene is fictional: Mara and Tomas, the night before a mountain crossing, deciding whether to leave at dawn. The AI draft below is fluent — and broken in the ways AI drafts usually are. The fix does not start with editing. It starts with rules, written down before a single line is touched.</p>
+        </div>
+
+        <div class="panel">
+          <h3>Rules first — agreed before editing</h3>
+          <p class="panel-sub">声线规则先行：先定规则，再动手改，改完按规则验收。</p>
+          <div class="rules">
+            <div class="rule"><b>Mara speaks in logistics and numbers</b><p>Distances, times, quantities, weather figures. She shows worry by recalculating, never by describing feelings. If a line of hers could be said by anyone, it is rewritten.</p></div>
+            <div class="rule"><b>Tomas speaks in short, cold lines</b><p>Six words or fewer, dry, often one beat late. He never explains himself and never uses weather metaphors — the mountain is not a symbol to him, it is an errand.</p></div>
+            <div class="rule"><b>Banned crutch sentences 禁用拐杖句</b><p class="banned">“not just X — it was Y” · “no turning back” · “little did they know”</p><p>Template constructions that sound dramatic and say nothing. Zero occurrences allowed in the final text — counted, not estimated.</p></div>
+            <div class="rule"><b>Protect the key plot point 保护关键情节</b><p>The decision to leave at 4 a.m. is the scene's only real event. It must be spoken aloud, by a character, where a reader cannot miss it — not dissolved into atmosphere.</p></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Before / after — switch and compare</h3>
+          <p class="panel-sub">切换查看改前与改后。改前文本中，标出的是模板句与被淹没的关键决定。</p>
+          <div class="toggle-row" role="group" aria-label="Draft version">
+            <button class="toggle-btn" id="btnBefore" aria-pressed="true">Before — AI draft</button>
+            <button class="toggle-btn" id="btnAfter" aria-pressed="false">After — edited</button>
+          </div>
+
+          <div class="draft" id="draftBefore">
+            <p>The wind moved over the tent all evening, and the two of them listened to it together in the darkness. It was <mark>not just a storm — it was a warning</mark>, Mara thought, and she felt the weight of everything they had carried and everything still ahead of them pressing down on her chest like the cold itself.</p>
+            <p>“We should probably leave early tomorrow,” she said softly, her voice full of worry and quiet determination. “The weather might get worse, and I just have this feeling that we need to be careful, because the mountain doesn't forgive mistakes.”</p>
+            <p>“You're right,” Tomas said, equally thoughtful, equally afraid in his own quiet way. “The mountain doesn't forgive mistakes, and once we start up there tomorrow there will be <mark>no turning back</mark> for either of us.” <span class="key">Somewhere between the wind and the dark, the plan settled: they would leave at first light, at four in the morning, if the pass allowed it.</span> They lay awake a long time after that, each lost in thoughts too big for words.</p>
+          </div>
+
+          <div class="draft" id="draftAfter" hidden>
+            <p>Mara ran the numbers a third time, by headlamp, in the tent's orange dark. “Nine kilometres to the pass. Four hours if the snow holds, six if it doesn't. We need the hard crust, and the crust is gone by eight.”</p>
+            <p>“So we walk at four,” Tomas said.</p>
+            <p>“Four means up at three. Boots inside the bags tonight, or the leather freezes.” She wrote it on the ration card in pencil: <b>03:00 up. 04:00 walking.</b> “If the wind is still over forty at three, we don't go. That's the rule.”</p>
+            <p>“Wind's dropping,” Tomas said, and zipped his bag to the chin. “Sleep. You're driving tomorrow.”</p>
+          </div>
+
+          <ul class="annot" id="annotBefore">
+            <li><b>One voice, two name tags.</b> Mara and Tomas both speak in the same lyrical register, both reach for the same metaphor (“the mountain doesn't forgive”) — swap their names and nothing changes.</li>
+            <li><b>Template sentences.</b> “Not just X — it was Y” and “no turning back” appear once each: fluent, dramatic, and empty. Both are on the banned list.</li>
+            <li><b>The decision is buried.</b> The 4 a.m. departure — the scene's only event — sits inside a narration clause, hedged with “if the pass allowed it”, after both characters have finished talking.</li>
+            <li><b>Feelings are announced, not shown.</b> “Full of worry”, “equally afraid”, “thoughts too big for words”: the draft reports emotions instead of letting behaviour carry them.</li>
+          </ul>
+          <ul class="annot" id="annotAfter" hidden>
+            <li><b>Mara gets her numbers.</b> Distances, hours, a wind threshold, a written plan. Her worry shows as a third recalculation — character through behaviour, not adjectives.</li>
+            <li><b>Tomas gets his cold short lines.</b> Longest line: six words. He contributes the decision and then goes to sleep; the contrast with Mara is now audible with the names covered.</li>
+            <li><b>The decision is spoken and written.</b> “So we walk at four” is dialogue, and the ration card repeats it in figures — a reader cannot skim past it.</li>
+            <li><b>Banned list: zero hits.</b> Recounted in the final text by hand, per the acceptance method below — not trusted to the editor's memory.</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h3>How the edit is verified — four acceptance checks</h3>
+          <p class="panel-sub">验收方法：编辑的自我感觉不算数，下面四条任何人都能复跑。</p>
+          <div class="methods">
+            <div class="method"><span class="mn">1</span><b>Recount the banned items yourself 禁用项自己重数</b><p>After delivery, the banned constructions are searched and counted again in the final text — by count, not by impression. “Roughly none” is not a result; zero is.</p></div>
+            <div class="method"><span class="mn">2</span><b>Diff against the previous version 查越界改动</b><p>The edited text is diffed line by line against the draft. Every change must map to a rule. Changes that map to nothing — editor's taste smuggled in — are reverted or justified in writing.</p></div>
+            <div class="method"><span class="mn">3</span><b>Cover-the-names dialogue test 对话遮名辨认</b><p>Speaker names are hidden and the dialogue is read cold. If a line cannot be assigned to the right character from voice alone, the voice rules have failed and the line goes back for work.</p></div>
+            <div class="method"><span class="mn">4</span><b>Hardest sample first 最难段样本先行</b><p>The most difficult section is edited and approved before the rest begins. If the method survives the hardest passage, it scales; if it fails, it fails cheap, on one section instead of a whole manuscript.</p></div>
+          </div>
+        </div>
+
+        <div class="cn-note">
+          <h3>中文案例说明</h3>
+          <dl>
+            <div><dt>目标</dt><dd>用一段完全虚构的英文场景，展示 AI 草稿编辑质控的完整方法：不是「改得更顺」，而是「按事先定下的规则改、改完按可复跑的方法验收」。</dd></div>
+            <div><dt>关键选择</dt><dd>动手前先定四条规则——两名角色各自的声线、禁用拐杖句清单、关键情节的保护方式。所有改动必须能对应到某条规则，对应不上的改动要么撤销、要么书面说明。</dd></div>
+            <div><dt>难点</dt><dd>AI 草稿最常见的毛病不是语法，而是流利地掩盖问题：人物同声、模板句充数、关键决定被氛围淹没。这类问题靠语感抓不全，靠计数、diff 与遮名测试才能稳定抓出。</dd></div>
+            <div><dt>交付构成</dt><dd>改后文本 + 声线规则表 + 改动对照说明 + 验收记录（禁用项计数、diff 结论、遮名测试结果），客户自己也能复核。</dd></div>
+          </dl>
+          <div class="pkg">
+            <span class="pkg-name">AI-draft editing &amp; quality control</span>
+            <span class="pkg-price">from $49</span>
+            <span class="pkg-note">Per sample chapter / section · 按样章/样节起价 $49，先交最难的一节验收，通过后再谈全稿。</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <script>
+      // ---- tab navigation ----
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+      function showPage(id){
+        tabs.forEach(function(t){ t.setAttribute('aria-selected', t.getAttribute('data-page') === id ? 'true' : 'false'); });
+        document.querySelectorAll('section.page').forEach(function(s){ s.classList.toggle('active', s.id === 'page-' + id); });
+        window.scrollTo({top:0, behavior:'smooth'});
+      }
+      tabs.forEach(function(t){ t.addEventListener('click', function(){ showPage(t.getAttribute('data-page')); }); });
+      document.querySelectorAll('[data-goto]').forEach(function(b){
+        b.addEventListener('click', function(){ showPage(b.getAttribute('data-goto')); });
+      });
+
+      // ---- sample 1: glaze switcher ----
+      var glazes = {
+        mist: { g1:'#a9c6b4', g2:'#5d8471', name:'Mist Green',
+          desc:'A soft celadon that pools darker where the glaze runs thick. Calm at breakfast, better with green tea.' },
+        ash: { g1:'#cfcfc8', g2:'#767a74', name:'Kiln Ash',
+          desc:'Wood ash settles on the shoulder of each piece in the kiln. Matte grey, faintly warm, never twice the same.' },
+        iron: { g1:'#c08d5e', g2:'#5f3a22', name:'Iron Brown',
+          desc:'Iron-rich glaze, dark at the rim and amber where it thins. The one that makes plain rice look considered.' }
+      };
+      var visual = document.getElementById('glazeVisual');
+      var glazeName = document.getElementById('glazeName');
+      var glazeDesc = document.getElementById('glazeDesc');
+      document.querySelectorAll('.glaze-btn').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          document.querySelectorAll('.glaze-btn').forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+          btn.setAttribute('aria-pressed','true');
+          var g = glazes[btn.getAttribute('data-glaze')];
+          visual.style.setProperty('--g1', g.g1);
+          visual.style.setProperty('--g2', g.g2);
+          glazeName.textContent = g.name;
+          glazeDesc.textContent = g.desc;
+        });
+      });
+
+      // ---- sample 1: waitlist demo form ----
+      document.getElementById('waitlistForm').addEventListener('submit', function(e){
+        e.preventDefault();
+        var email = document.getElementById('waitlistEmail').value.trim();
+        var msg = document.getElementById('waitlistMsg');
+        msg.classList.add('show');
+        if (!email || email.indexOf('@') < 1) {
+          msg.textContent = 'Please enter a valid email address. (Demo form — nothing is collected or sent anywhere.)';
+        } else {
+          msg.textContent = 'You are on the list — in a live shop, this is where the confirmation would arrive. Demo form: the address you typed was not stored, transmitted, or collected.';
+        }
+      });
+
+      // ---- sample 2: QC checklist progress ----
+      var checks = Array.prototype.slice.call(document.querySelectorAll('.qc-check'));
+      var fill = document.getElementById('qcFill');
+      var label = document.getElementById('qcLabel');
+      function updateQC(){
+        var done = checks.filter(function(c){ return c.checked; }).length;
+        fill.style.width = (done / checks.length * 100) + '%';
+        checks.forEach(function(c){ c.closest('label').classList.toggle('done', c.checked); });
+        label.textContent = done === checks.length
+          ? '6 of 6 checks passed — this draft may publish'
+          : done + ' of ' + checks.length + ' checks passed — draft stays unpublished';
+      }
+      checks.forEach(function(c){ c.addEventListener('change', updateQC); });
+      updateQC();
+
+      // ---- sample 3: before / after toggle ----
+      var btnBefore = document.getElementById('btnBefore');
+      var btnAfter = document.getElementById('btnAfter');
+      function setDraft(after){
+        btnBefore.setAttribute('aria-pressed', after ? 'false' : 'true');
+        btnAfter.setAttribute('aria-pressed', after ? 'true' : 'false');
+        document.getElementById('draftBefore').hidden = after;
+        document.getElementById('draftAfter').hidden = !after;
+        document.getElementById('annotBefore').hidden = after;
+        document.getElementById('annotAfter').hidden = !after;
+      }
+      btnBefore.addEventListener('click', function(){ setDraft(false); });
+      btnAfter.addEventListener('click', function(){ setDraft(true); });
+    </script>
+  <script>
+(function(){
+  function openFromHash(){
+    var h=(location.hash||'').replace('#','');
+    if(['s1','s2','s3','overview'].indexOf(h)>-1){
+      var btn=document.querySelector('.tab[data-page="'+h+'"]');
+      if(btn) btn.click();
+      window.scrollTo(0,0);
+    }
+  }
+  window.addEventListener('hashchange',openFromHash);
+  openFromHash();
+})();
+</script>
+</body>
+</html>
